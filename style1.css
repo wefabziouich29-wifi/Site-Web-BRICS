@@ -1,0 +1,338 @@
+/* ================= BASE ================= */
+
+html {
+    background-color: #F5E0C3;
+    scroll-behavior: smooth;
+}
+
+body{
+    display: flex;
+    flex-wrap: wrap; 
+    justify-content: center; 
+    gap: 30px; 
+    width: 86%; 
+    border: 2px solid rgb(255, 255, 255); 
+    background-color: #fff8f0;
+    margin-left: 7%;
+    margin-top: 30px;
+    margin-bottom: 30px;
+}
+
+/* ================= NAV ================= */
+
+nav{
+    height: 80px;
+    width: 96%;
+    margin-top: 5px;
+    background-color: #fff8f0;
+    display: grid;
+    grid-template-columns: repeat(5,1fr);
+    gap: 1%;
+    position: sticky;
+    top: 0;
+    align-items: stretch;
+}
+
+nav a{
+    color: black;
+    text-decoration: none;
+    font-size: 20px;
+    border-radius: 10px;
+    transition: 0.5s;
+    background-color: #EBDDCB;
+    text-align: center;
+    margin: 5px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+nav a:hover{
+    background-color: #D5A6A1;
+    z-index: 10;
+    transform: scale(1.15);
+}
+
+/* ================= HEADER ================= */
+
+header{
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+header h1 {
+        text-align: center;
+        font-size: 30px;
+        color: brown;
+        font-family: serif;
+        display: flex;
+        justify-content: center;
+        animation: colorZoom 6s infinite ; 
+}
+    @keyframes colorZoom {
+        5%{ 
+           
+            color: blue;
+        }
+        15%{
+          
+            color: rgb(8, 93, 53);
+        }
+}
+
+/* ================= SECTIONS TEXTE + IMAGE ================= */
+
+.section-text-image{
+    display: flex;
+    align-items: center; /*  verticalement centré par rapport au texte */
+    width: 100%;
+    margin: 40px 0;
+}
+
+
+/* texte à gauche */
+.section-text-image .intro{
+    width: 50%;
+    padding-left: 40px;
+    padding-right: 30px;
+}
+
+.section-text-image .intro p,
+.section-text-image .intro li{
+    font-size: 22px;
+    line-height: 1.7;
+    text-align: justify;
+}
+
+/* image à droite */
+.section-text-image .image{
+    width: 50%;
+    padding-left: 30px;
+    padding-right: 40px;
+    text-align: center;
+}
+
+.section-text-image img{
+    max-width: 100%;
+    height: auto;
+    object-fit: contain; /* empêche le découpage */
+    border: 1px solid black;
+}
+
+.section-text-image .image p{
+    font-size: 16px;
+    margin-top: 8px;
+}
+
+/* ================= TABLEAUX  ================= */
+
+table {
+    border-collapse: collapse;
+    width: 90%;
+    margin-left: 5%;
+    text-align: center;
+}
+table, th, td {
+    border: 1px solid black;
+}
+table caption{
+    font-size: 24px;
+    color: rgb(49, 16, 16);
+    background-color: #caa5a1;
+    height: 50px;
+    padding-top: 21px;
+    font-weight: bold;
+}
+th{
+    font-size: 20px;
+    height: 60px;
+}
+td{
+    font-size: 20px;
+    height: 100px;
+}
+td a{
+    text-decoration: none;
+}
+td a:visited{
+    color: rgb(20, 20, 232);
+}
+/* ================= autres pages  ================= */
+#autres{
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+}
+#autres h3{
+    font-size: 22px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+#autres a{
+    color: black;
+    text-decoration: none;
+    font-size: 20px;
+    height: 50px;
+    border-radius: 10px;
+    transition: 0.5s;
+    background-color: #EBDDCB;
+    text-align: center;
+    margin: 5px 5% 5px 5%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+#autres a:hover{
+    background-color: #D5A6A1;
+    z-index: 10;
+    transform: scale(1.1);
+}
+/*============aside==============*/
+
+aside {
+    width: 50%;
+    padding: 15px;
+    background-color: #f0e0d6;
+    border: 2px solid #caa5a1;
+    margin: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center; /* centre les spans */
+}
+
+aside span {
+    display: inline-block;
+    font-weight: bold;
+    color: #8b4513;
+    transition: transform 0.3s;
+    font-size: clamp(12px, 5vw, 66px); /* taille adaptable, min 12px, max 66px */
+}
+
+aside span:hover {
+    transform: scale(1.2);
+    color: #d2691e;
+}
+footer {
+    width: 100%;
+    height: 80px;
+    margin-top: 40px;
+    background-color: #caa5a1;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+footer p {
+    margin: 0;
+    text-align: center;
+}
+
+section {
+    scroll-margin-top: 90px;
+}
+
+
+/* ================= MEDIA QUERIES ================= */
+
+/* Écrans entre 700px et 1000px */
+@media screen and (max-width: 1000px) and (min-width: 700px) {
+    
+    /* Réduire taille du texte et des images */
+    .section-text-image {
+        flex-direction: column; /* image en dessous du texte */
+        align-items: center;
+    }
+
+    .section-text-image .intro {
+        width: 90%;
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+
+    .section-text-image .image {
+        width: 80%;
+        padding-left: 10px;
+        padding-right: 10px;
+        margin-top: 20px;
+    }
+
+    .section-text-image img {
+        max-width: 100%;
+        height: auto;
+    }
+
+    /* Réduire taille des tableaux */
+    table {
+        width: 95%;
+        font-size: 18px;
+    }
+
+    /* Liens nav rester sur la même ligne mais réduire taille */
+    nav a {
+        font-size: 16px;
+    }
+    
+    aside {
+        width: 80%;
+        gap: 8px;
+    }
+    aside span {
+        font-size: clamp(10px, 6vw, 50px); /* ajuste proportionnellement */
+    }
+}
+   
+
+
+/* Écrans max 700px */
+@media screen and (max-width: 700px) {
+
+    .section-text-image {
+        flex-direction: column; /* image en dessous du texte */
+        align-items: center;
+    }
+
+    .section-text-image .intro {
+        width: 95%;
+        padding-left: 5px;
+        padding-right: 5px;
+    }
+
+    .section-text-image .image {
+        width: 95%;
+        padding-left: 5px;
+        padding-right: 5px;
+        margin-top: 15px;
+    }
+
+    .section-text-image img {
+        max-width: 100%;
+        height: auto;
+    }
+
+    /* Réduire taille des tableaux */
+    table {
+        width: 90%;
+        font-size: 16px;
+    }
+
+    /* Liens nav rester sur la même ligne mais réduire taille */
+    nav a {
+        font-size: 14px;
+    }
+    aside {
+        width: 95%;
+        flex-direction: column; /* une colonne pour mobile */
+        align-items: center;
+        gap: 6px;
+    }
+    aside span {
+        font-size: clamp(8px, 7vw, 40px); /* encore plus petit pour mobile */
+    }
+
+}
+
